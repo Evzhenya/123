@@ -42,7 +42,7 @@
 
   <div class="demo-notice" id="demoNotice" role="status">
     <span class="notice-icon" aria-hidden="true">i</span>
-    Здесь можно изучать разделы и проверять интерфейс. Вход, подтверждение почты и редактирование — демонстрационные сценарии, не настоящая авторизация.
+    Здесь можно изучать разделы и проверять интерфейс. Вход и редактирование остаются демонстрационными. Регистрация отправляет настоящее письмо для подтверждения email, но не создаёт аккаунт.
     <button class="notice-close" id="closeNotice" type="button" aria-label="Скрыть уведомление">×</button>
   </div>
 
@@ -198,20 +198,18 @@
           </form>
           <form id="registerForm" class="account-form hidden">
             <h2>Создать профиль</h2>
-            <p>Показываем будущий сценарий регистрации. Данные не отправляются и не сохраняются.</p>
+            <p>Укажите имя и email. Мы отправим ссылку для подтверждения адреса. Аккаунт и профиль создаваться не будут.</p>
             <label for="registerName">Имя</label>
             <input id="registerName" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
             <label for="registerEmail">Email</label>
             <input id="registerEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
-            <button class="button button-primary button-wide" type="submit">Показать подтверждение email</button>
-            <p class="form-note">Письмо не отправляется: для этого понадобится будущий сервер.</p>
+            <button class="button button-primary button-wide" type="submit">Отправить ссылку подтверждения</button>
+            <p class="form-note">Пароль не нужен: после подтверждения аккаунт не создаётся.</p>
           </form>
           <div class="confirmation-panel hidden" id="confirmationPanel">
             <div class="confirmation-icon">✉</div>
             <h2>Подтверждение email</h2>
-            <p id="confirmationText">В рабочей версии здесь появится статус отправки письма.</p>
-            <div class="demo-callout">Демонстрация: письмо не отправлялось, адрес не проверен.</div>
-            <button class="button button-primary button-wide" id="continueDemo" type="button">Открыть демо-профиль</button>
+            <p id="confirmationText">Проверьте почту и откройте ссылку из письма.</p>
             <button class="button button-outline-dark button-wide" id="backToAccount" type="button">Вернуться ко входу</button>
           </div>
         </div>
