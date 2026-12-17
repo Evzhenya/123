@@ -13,8 +13,8 @@
   --teal-light: #dce7e3;
   --copper: #bd805b;
   --copper-pale: #e9d4c3;
-  --serif: "Playfair Display", Georgia, serif;
-  --sans: "DM Sans", Arial, sans-serif;
+  --serif: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --sans: "Segoe UI", Arial, sans-serif;
   --shadow: 0 18px 48px rgba(31, 46, 47, .08);
 }
 * { box-sizing: border-box; }
