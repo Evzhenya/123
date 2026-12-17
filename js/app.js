@@ -24,7 +24,6 @@ const safeExternalUrl = (value) => {
 const makeLocalId = () => globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2);
 
 let state = null;
-let activeRoute = "home";
 let activePeriodId = null;
 let editorEnabled = false;
 let editorContext = null;
@@ -40,7 +39,6 @@ function showToast(message) {
 }
 
 function setPage(route) {
-  activeRoute = route;
   document.querySelectorAll("[data-page]").forEach((page) => {
     page.classList.toggle("active", page.dataset.page === route);
   });
@@ -53,7 +51,7 @@ function setPage(route) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-const router = createRouter(setPage);
+createRouter(setPage);
 
 function renderAll() {
   if (!state) return;
@@ -410,6 +408,16 @@ async function handleAction(event) {
     const session = await authService.signIn({ email: pending.email, name: pending.name });
     renderAccount();
     showToast("Открыт временный демо-профиль.");
+  } else if (target.matches("#backToAccount")) {
+    document.querySelector(".account-tabs").classList.remove("hidden");
+    document.querySelectorAll("[data-account-tab]").forEach((button, index) => {
+      const active = index === 0;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-selected", String(active));
+    });
+    $("loginForm").classList.remove("hidden");
+    $("registerForm").classList.add("hidden");
+    $("confirmationPanel").classList.add("hidden");
   } else if (target.matches("#logoutButton")) {
     await authService.signOut();
     renderAccount();
