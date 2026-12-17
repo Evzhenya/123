@@ -1,6 +1,6 @@
 import { createDemoData } from "../data/demo-data.js";
 
-const clone = (value) => structuredClone(value);
+const clone = (value) => typeof structuredClone === "function" ? structuredClone(value) : JSON.parse(JSON.stringify(value));
 const makeId = (prefix = "item") =>
   `${prefix}-${globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)}`;
 
