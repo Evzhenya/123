@@ -119,7 +119,7 @@ a { color: inherit; }
 .period-index { color: #b07d5e; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
 .period-title { max-width: 90%; margin: 18px 0 6px; font: 500 24px/1.15 var(--serif); }
 .period-description { color: #87908a; font-size: 10px; }
-.period-arrow { position: absolute; right: 18px; bottom: 17px; color: var(--copper); font-size: 19px; }
+.period-arrow { position: absolute; right: 18px; bottom: 17px; padding: 0; border: 0; background: transparent; color: var(--copper); font-size: 19px; }
 .period-detail { padding-top: 25px; }
 .back-link { padding: 0; border: 0; background: none; color: #8a705f; font-size: 11px; font-weight: 700; }
 .back-link:hover { color: var(--ink); }
