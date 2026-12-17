@@ -473,7 +473,7 @@ $("registerForm").addEventListener("submit", async (event) => {
   submitButton.disabled = true;
   submitButton.textContent = "Отправляем письмо…";
   try {
-    const response = await fetch(`${API_BASE_URL.replace(/\\/$/, "")}/api/register`, {
+    const response = await fetch(`${API_BASE_URL.replace(/\/$/, "")}/api/register`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ name, email })
