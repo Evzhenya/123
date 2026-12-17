@@ -1,81 +1,261 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Музей — память, история, люди</title>
-<style>
-:root{--ink:#263238;--card:#fffaf2;--accent:#8b3f2f;--gold:#b58b45;--muted:#756b61;--line:#ddd0bd;--danger:#a33}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:linear-gradient(135deg,#f2eadb,#fbf7ef);line-height:1.6}
-header{padding:28px 7%;border-bottom:1px solid #d8cdbb;background:rgba(255,250,242,.94);position:sticky;top:0;z-index:10}
-.brand{display:flex;justify-content:space-between;gap:25px;align-items:end}.eyebrow{text-transform:uppercase;letter-spacing:.16em;color:var(--gold);font:600 12px Arial,sans-serif}.brand h1{margin:4px 0;font-size:clamp(28px,5vw,50px);line-height:1.05}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}button{font:600 14px Arial,sans-serif;border:1px solid #cdbfa9;background:transparent;color:var(--ink);padding:10px 14px;border-radius:999px;cursor:pointer}button.active,button:hover{background:var(--accent);color:#fff;border-color:var(--accent)}button.danger{color:var(--danger);border-color:#d9aaaa}
-main{max-width:1180px;margin:auto;padding:55px 7% 80px}.section{display:none}.section.active{display:block}.section h2{font-size:38px;margin:0 0 10px}.lead{color:var(--muted);margin-bottom:28px}.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:38px}.hero h2{font-size:clamp(38px,6vw,72px);line-height:1.02}.hero p{font-size:19px;color:var(--muted)}.seal{min-height:290px;border:1px solid #d3c3aa;border-radius:24px;background:#efe4d1;display:grid;place-items:center;text-align:center}.seal strong{display:block;font-size:74px;color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.grid>*{min-width:0}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.two>div{min-width:0}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 30px rgba(72,54,31,.05);min-width:0;overflow-wrap:break-word}.card p,.card h3{overflow-wrap:anywhere}.card h3{margin-top:0;color:var(--accent);font-size:22px}.tag{display:inline-block;font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:9px}.period{font:700 14px Arial,sans-serif;color:var(--gold);margin-bottom:10px}.period-card{cursor:pointer}.period-view{display:none}.period-view.active{display:block}.actions,.toolbar,.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.media{max-width:100%;border-radius:12px;margin-top:12px}.media video,.media audio{max-width:100%}.empty{color:var(--muted);padding:20px;border:1px dashed #cdbfa9;border-radius:14px}.event{margin-bottom:25px} .search-row{display:flex;gap:10px;margin:18px 0}.search-row input{flex:1;width:100%;padding:12px 14px;border:1px solid #cdbfa9;border-radius:12px;background:#fffdf8;font:15px Arial,sans-serif}.search-row input:focus{outline:2px solid rgba(139,63,47,.18);border-color:var(--accent)}
-.overlay{position:fixed;inset:0;background:rgba(38,50,56,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100}.auth{width:min(440px,100%);background:var(--card);border-radius:22px;padding:32px;box-shadow:0 30px 80px rgba(0,0,0,.25)}.auth h2{margin-top:0;font-size:32px}.auth input,.form input,.form textarea{width:100%;padding:12px;border:1px solid #cdbfa9;border-radius:10px;background:#fffdf8;font:15px Arial,sans-serif}.form textarea{min-height:120px;resize:vertical}.form label{display:block;font:600 13px Arial,sans-serif;margin:13px 0 6px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.notice{font:13px Arial,sans-serif;color:var(--muted);margin-top:12px}.userbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:15px;font:13px Arial,sans-serif}.hidden{display:none!important}
-footer{text-align:center;padding:30px;border-top:1px solid #d8cdbb;color:var(--muted);font:13px Arial,sans-serif}
-@media(max-width:800px){.hero,.grid,.grid.two,.form-row{grid-template-columns:1fr}header{position:static}.brand{display:block}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172d35">
+  <meta name="description" content="Цифровая экспозиция музея: история, память, люди и материалы разных эпох.">
+  <title>Музей памяти — цифровая экспозиция</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div id="authOverlay" class="overlay">
-<form id="loginForm" class="auth">
-<div class="eyebrow">Цифровая экспозиция</div><h2>Вход в музей</h2>
-<p class="notice">Войдите как пользователь или продолжите в режиме просмотра.</p>
-<label for="login">Email</label><input id="login" type="email" autocomplete="username" required>
-<label for="password">Пароль</label><input id="password" type="password" autocomplete="current-password" required>
-<div class="form-actions"><button type="submit">Войти</button></div>
-<button type="button" id="guestBtn" style="width:100%;margin-top:10px">Войти как гость</button>
-<div id="loginError" class="notice"></div>
-</form>
-</div>
+  <div class="demo-strip">
+    <span class="demo-dot" aria-hidden="true"></span>
+    ДЕМО-ВЕРСИЯ · данные временные и хранятся только в памяти браузера
+  </div>
 
-<header id="siteHeader" class="hidden">
-<div class="brand"><div><div class="eyebrow">История • Память • Наследие</div><h1>Музей</h1></div><div class="eyebrow">Цифровая экспозиция</div></div>
-<nav>
-<button class="active" data-tab="home">Главная</button>
-<button data-tab="exhibits">Экспонаты и ветераны</button>
-<button data-tab="director">Биография заведующего</button>
-<button data-tab="meetings">Живые встречи</button>
-<button data-tab="students">Работы студентов</button>
-<button id="registerTab" class="hidden" data-tab="register">Зарегистрировать пользователя</button>
-</nav>
-<div class="userbar"><span id="currentUser"></span><button id="logoutBtn">Выйти</button></div>
-</header>
+  <header class="site-header">
+    <a class="brand" href="#/home" data-route="home" aria-label="Музей — главная">
+      <span class="brand-mark">М</span>
+      <span class="brand-copy">
+        <span class="brand-name">Музей памяти</span>
+        <span class="brand-caption">История · Люди · Наследие</span>
+      </span>
+    </a>
 
-<main id="siteMain" class="hidden">
-<section id="home" class="section active"><div class="hero"><div><div class="tag">Добро пожаловать</div><h2>Место, где история говорит с нами.</h2><p>Онлайн-страница музея, посвящённая экспонатам, людям, встречам и работам студентов.</p></div><div class="seal"><div><strong>М</strong>МУЗЕЙ<br>ПАМЯТИ И ИСТОРИИ</div></div></div></section>
-<section id="exhibits" class="section"><div id="periodsView"><h2>Экспонаты и ветераны</h2><p class="lead">Выберите исторический период.</p><div id="periodGrid" class="grid"></div></div><div id="periodDetail" class="period-view"><button class="back" id="backPeriods">← Все периоды</button><h2 id="periodTitle"></h2><p class="lead">Материалы музея за выбранный исторический период.</p><div id="contentGrid" class="grid two"></div></div></section>
-<section id="director" class="section"><h2>Биография заведующего музеем</h2><p class="lead">История и деятельность заведующего музеем.</p><div id="directorContent"></div></section>
-<section id="meetings" class="section"><h2>Живые встречи</h2><p class="lead">Встречи с ветеранами, краеведами, выпускниками и гостями музея.</p><div id="meetingsList"></div></section>
-<section id="students" class="section"><h2>Работы студентов</h2><p class="lead">Исследовательские проекты, интервью, презентации и творческие работы.</p><div id="studentsList" class="grid"></div></section>
-<section id="register" class="section"><h2>Регистрация пользователя</h2><p class="lead">Пользователи создаются в Supabase Auth, а права назначаются через таблицу user_roles.</p><div class="card form"><form id="registerForm"><label for="newAdminLogin">Email нового пользователя</label><input id="newAdminLogin" type="email" required><label for="newAdminPassword">Пароль</label><input id="newAdminPassword" type="password" required><div class="form-actions"><button type="submit">Зарегистрировать</button></div><div id="registerMessage" class="notice"></div></form></div><h2 style="margin-top:40px">Администраторы</h2><div id="adminsList" class="grid"></div></section>
-</main>
-<footer id="siteFooter" class="hidden">© Музей • Цифровая экспозиция</footer>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <button class="nav-link active" type="button" data-route="home">Главная</button>
+      <button class="nav-link" type="button" data-route="archive">Экспозиция</button>
+      <button class="nav-link" type="button" data-route="director">О музее</button>
+      <button class="nav-link" type="button" data-route="meetings">Встречи</button>
+      <button class="nav-link" type="button" data-route="students">Работы</button>
+    </nav>
 
-<div id="modal" class="overlay hidden"><div class="auth form"><h2 id="modalTitle"></h2><form id="modalForm"></form></div></div>
+    <div class="header-actions">
+      <button class="button button-quiet account-button" type="button" data-route="account">
+        <span class="account-icon" aria-hidden="true">◉</span>
+        <span id="accountButtonLabel">Личный кабинет</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
-<script src="supabase-config.js?v=31"></script>
-<script>
-window.addEventListener("error",function(e){
-  const el=document.getElementById("loginError");
-  if(el)el.textContent="Ошибка JavaScript: "+(e.message||"неизвестная ошибка");
-  console.error(e.error||e.message);
-});
-window.addEventListener("unhandledrejection",function(e){
-  const el=document.getElementById("loginError");
-  if(el)el.textContent="Ошибка JavaScript: "+(e.reason?.message||String(e.reason));
-  console.error(e.reason);
-});
-</script>
-<script src="app.js?v=31"></script>
-<script>
-setTimeout(function(){
-  const el=document.getElementById("loginError");
-  if(el && !window.supabase) el.textContent="Supabase JS не загрузился.";
-},500);
-</script>
+  <div class="demo-notice" id="demoNotice" role="status">
+    <span class="notice-icon" aria-hidden="true">i</span>
+    Здесь можно изучать разделы и проверять интерфейс. Вход, подтверждение почты и редактирование — демонстрационные сценарии, не настоящая авторизация.
+    <button class="notice-close" id="closeNotice" type="button" aria-label="Скрыть уведомление">×</button>
+  </div>
+
+  <main class="site-main">
+    <section class="page active" id="page-home" data-page="home">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-line"></span> Цифровая экспозиция</div>
+          <h1>Память живёт,<br><em>пока мы её храним.</em></h1>
+          <p class="hero-lead">Место, где встречаются история, судьбы людей и свидетельства времени. Исследуйте коллекцию и открывайте истории, которые важно помнить.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-route="archive">Исследовать экспозицию <span aria-hidden="true">↗</span></button>
+            <button class="button button-outline-light" type="button" data-route="meetings">Живые встречи</button>
+          </div>
+          <div class="hero-footnote"><span class="hero-footnote-mark">✳</span> История складывается из личных воспоминаний</div>
+        </div>
+        <div class="hero-art" aria-label="Стилизованная иллюстрация музейного архива">
+          <div class="art-frame art-frame-back"></div>
+          <div class="art-frame art-frame-front">
+            <div class="art-topline"><span>АРХИВ</span><span>№ 01 / 09</span></div>
+            <div class="art-sun"></div>
+            <div class="art-mountain art-mountain-one"></div>
+            <div class="art-mountain art-mountain-two"></div>
+            <div class="art-horizon"></div>
+            <div class="art-caption"><span>СОХРАНЯЯ ПРОШЛОЕ</span><strong>Открываем<br>будущее</strong></div>
+          </div>
+          <div class="art-stamp">ИСТОРИЯ<br>В ДЕТАЛЯХ</div>
+          <div class="art-index">МУЗЕЙ<br><strong>ПАМЯТИ</strong></div>
+        </div>
+      </div>
+
+      <section class="intro-section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow eyebrow-dark">Откройте для себя</div>
+            <h2>У каждой эпохи —<br><em>свой голос.</em></h2>
+          </div>
+          <p class="section-intro">Собрали материалы, воспоминания и исследовательские работы в одном пространстве — чтобы знакомиться с прошлым было интересно и удобно.</p>
+        </div>
+        <div class="feature-grid">
+          <button class="feature-card feature-card-main" type="button" data-route="archive">
+            <span class="feature-number">01 / КОЛЛЕКЦИЯ</span>
+            <span class="feature-icon" aria-hidden="true">▤</span>
+            <strong>Экспонаты<br>и ветераны</strong>
+            <span class="feature-bottom"><span>Исследовать периоды</span><span class="round-arrow">↗</span></span>
+          </button>
+          <button class="feature-card" type="button" data-route="director">
+            <span class="feature-number">02 / ЛЮДИ</span>
+            <span class="feature-icon" aria-hidden="true">⌂</span>
+            <strong>История<br>музея</strong>
+            <span class="feature-bottom"><span>Узнать больше</span><span class="round-arrow">↗</span></span>
+          </button>
+          <button class="feature-card" type="button" data-route="meetings">
+            <span class="feature-number">03 / ДИАЛОГ</span>
+            <span class="feature-icon" aria-hidden="true">◌</span>
+            <strong>Живые<br>встречи</strong>
+            <span class="feature-bottom"><span>Смотреть события</span><span class="round-arrow">↗</span></span>
+          </button>
+          <button class="feature-card" type="button" data-route="students">
+            <span class="feature-number">04 / ИССЛЕДОВАНИЯ</span>
+            <span class="feature-icon" aria-hidden="true">✎</span>
+            <strong>Работы<br>студентов</strong>
+            <span class="feature-bottom"><span>Открыть проекты</span><span class="round-arrow">↗</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="quote-band">
+        <span class="quote-mark">“</span>
+        <blockquote>Пока мы помним истории людей, прошлое остаётся частью нашего настоящего.</blockquote>
+        <span class="quote-credit">ИДЕЯ МУЗЕЯ</span>
+      </section>
+    </section>
+
+    <section class="page" id="page-archive" data-page="archive">
+      <div class="page-heading">
+        <div class="eyebrow eyebrow-dark">01 / Коллекция</div>
+        <h1>Экспонаты <em>и ветераны</em></h1>
+        <p>Выберите исторический период, чтобы познакомиться с материалами музея.</p>
+      </div>
+      <div id="periodsView">
+        <div class="archive-toolbar">
+          <span class="small-label">ИСТОРИЧЕСКИЕ ПЕРИОДЫ</span>
+          <span class="muted" id="periodCount"></span>
+        </div>
+        <div class="period-grid" id="periodGrid"></div>
+      </div>
+      <div class="period-detail hidden" id="periodDetail">
+        <button class="back-link" id="backPeriods" type="button">← Все периоды</button>
+        <div class="detail-heading">
+          <div class="eyebrow eyebrow-dark">Материалы периода</div>
+          <h2 id="periodTitle"></h2>
+          <p>Демонстрационные записи для проверки отображения материалов.</p>
+        </div>
+        <div class="content-columns" id="contentGrid"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-director" data-page="director">
+      <div class="page-heading">
+        <div class="eyebrow eyebrow-dark">02 / Люди</div>
+        <h1>История <em>музея</em></h1>
+        <p>О тех, кто собирает, изучает и бережно хранит память.</p>
+      </div>
+      <div id="directorContent"></div>
+    </section>
+
+    <section class="page" id="page-meetings" data-page="meetings">
+      <div class="page-heading">
+        <div class="eyebrow eyebrow-dark">03 / Диалог</div>
+        <h1>Живые <em>встречи</em></h1>
+        <p>Разговоры с людьми, чьи воспоминания помогают лучше понять историю.</p>
+      </div>
+      <div class="list-toolbar">
+        <span class="small-label">СОБЫТИЯ И ВСТРЕЧИ</span>
+        <input class="search-input" type="search" id="searchMeetings" placeholder="Найти встречу…" aria-label="Поиск встреч">
+      </div>
+      <div class="stack-list" id="meetingsList"></div>
+    </section>
+
+    <section class="page" id="page-students" data-page="students">
+      <div class="page-heading">
+        <div class="eyebrow eyebrow-dark">04 / Исследования</div>
+        <h1>Работы <em>студентов</em></h1>
+        <p>Проекты, интервью и творческие исследования, которые продолжают музейную историю.</p>
+      </div>
+      <div class="list-toolbar">
+        <span class="small-label">ИССЛЕДОВАТЕЛЬСКАЯ КОЛЛЕКЦИЯ</span>
+        <input class="search-input" type="search" id="searchStudents" placeholder="Найти работу…" aria-label="Поиск работ студентов">
+      </div>
+      <div class="student-grid" id="studentsList"></div>
+    </section>
+
+    <section class="page" id="page-account" data-page="account">
+      <div class="page-heading">
+        <div class="eyebrow eyebrow-dark">05 / Пользователь</div>
+        <h1>Личный <em>кабинет</em></h1>
+        <p>Экран для демонстрации будущих сценариев входа, регистрации и профиля.</p>
+      </div>
+      <div class="account-layout">
+        <div class="account-card" id="accountAuth">
+          <div class="account-tabs" role="tablist" aria-label="Сценарий аккаунта">
+            <button class="account-tab active" type="button" data-account-tab="login" role="tab" aria-selected="true">Вход</button>
+            <button class="account-tab" type="button" data-account-tab="register" role="tab" aria-selected="false">Регистрация</button>
+          </div>
+          <form id="loginForm" class="account-form">
+            <h2>С возвращением</h2>
+            <p>Введите email, чтобы открыть демонстрационный профиль. Пароль не требуется.</p>
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+            <button class="button button-primary button-wide" type="submit">Продолжить в демо-режиме</button>
+            <p class="form-note">Реальная проверка личности не выполняется.</p>
+          </form>
+          <form id="registerForm" class="account-form hidden">
+            <h2>Создать профиль</h2>
+            <p>Показываем будущий сценарий регистрации. Данные не отправляются и не сохраняются.</p>
+            <label for="registerName">Имя</label>
+            <input id="registerName" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
+            <label for="registerEmail">Email</label>
+            <input id="registerEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+            <button class="button button-primary button-wide" type="submit">Показать подтверждение email</button>
+            <p class="form-note">Письмо не отправляется: для этого понадобится будущий сервер.</p>
+          </form>
+          <div class="confirmation-panel hidden" id="confirmationPanel">
+            <div class="confirmation-icon">✉</div>
+            <h2>Подтверждение email</h2>
+            <p id="confirmationText">В рабочей версии здесь появится статус отправки письма.</p>
+            <div class="demo-callout">Демонстрация: письмо не отправлялось, адрес не проверен.</div>
+            <button class="button button-primary button-wide" id="continueDemo" type="button">Открыть демо-профиль</button>
+          </div>
+        </div>
+        <aside class="account-aside">
+          <div class="aside-icon">◎</div>
+          <h3>Пространство участника</h3>
+          <p>В будущей версии здесь могут появиться сохранённые материалы, история посещений и настройки профиля.</p>
+          <span class="aside-caption">ИНТЕРФЕЙС БЕЗ ПОДКЛЮЧЁННОЙ АВТОРИЗАЦИИ</span>
+        </aside>
+        <div class="account-card profile-card hidden" id="accountSession">
+          <div class="profile-topline"><span class="profile-badge">ДЕМО-ПРОФИЛЬ</span><span class="profile-symbol">◉</span></div>
+          <h2 id="profileName">Гость</h2>
+          <p id="profileEmail" class="profile-email"></p>
+          <div class="profile-facts">
+            <div><span>Статус</span><strong>Временный сеанс</strong></div>
+            <div><span>Email</span><strong>Не подтверждён</strong></div>
+            <div><span>Хранение</span><strong>Только в памяти страницы</strong></div>
+          </div>
+          <p class="form-note">Этот профиль исчезнет после обновления страницы. Это не реальный аккаунт.</p>
+          <button class="button button-outline-dark" id="logoutButton" type="button">Завершить демо-сеанс</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#/home" data-route="home">МУЗЕЙ <span>ПАМЯТИ</span></a>
+    <span>Цифровая экспозиция · Демонстрационная версия</span>
+    <button class="footer-top" type="button" data-route="home">Наверх ↑</button>
+  </footer>
+
+  <div class="editor-dock" id="editorDock">
+    <div class="editor-copy"><span class="editor-dot"></span><span id="editorStatus">Редактор выключен</span></div>
+    <button class="button button-dark" id="editorToggle" type="button">Включить демо-редактор</button>
+  </div>
+
+  <dialog class="content-dialog" id="contentDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-header">
+      <div><div class="eyebrow eyebrow-dark">Демонстрационное редактирование</div><h2 id="dialogTitle">Материал</h2></div>
+      <button class="dialog-close" type="button" id="dialogClose" aria-label="Закрыть">×</button>
+    </div>
+    <form id="contentForm" class="dialog-form"></form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
