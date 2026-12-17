@@ -29,6 +29,7 @@ let activePeriodId = null;
 let editorEnabled = false;
 let editorContext = null;
 let toastTimer = null;
+let hadDemoSession = false;
 
 function showToast(message) {
   const toast = $("toast");
@@ -212,12 +213,24 @@ function renderAccount() {
   $("accountAuth").classList.toggle("hidden", Boolean(session));
   $("accountSession").classList.toggle("hidden", !session);
   $("accountButtonLabel").textContent = session ? "Демо-профиль" : "Личный кабинет";
+
   if (session) {
+    hadDemoSession = true;
     $("profileName").textContent = session.name || "Участник";
     $("profileEmail").textContent = session.email;
+  } else if (hadDemoSession) {
+    document.querySelector(".account-tabs").classList.remove("hidden");
+    document.querySelectorAll("[data-account-tab]").forEach((button, index) => {
+      const active = index === 0;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-selected", String(active));
+    });
+    $("loginForm").classList.remove("hidden");
+    $("registerForm").classList.add("hidden");
+    $("confirmationPanel").classList.add("hidden");
+    hadDemoSession = false;
   }
 }
-
 function renderEditorState() {
   $("editorDock").classList.toggle("enabled", editorEnabled);
   $("editorStatus").textContent = editorEnabled
