@@ -817,6 +817,9 @@ exports.createDemoData = function createDemoData() {
   };
   const cache = Object.create(null);
   function normalize(from, request) {
+    // Generated module IDs are rooted at the project folder (for example,
+    // "js/adapters/mock-adapter.js"), not relative to the importing file.
+    if (request.startsWith("js/")) return request;
     const base = from.split("/").slice(0, -1);
     for (const part of request.split("/")) {
       if (!part || part === ".") continue;
