@@ -4,6 +4,7 @@ import { createContentApi } from "./api/content.js";
 import { createAuthService } from "./services/auth-service.js";
 import { createContentService } from "./services/content-service.js";
 import { createRouter } from "./router.js";
+import { API_BASE_URL } from "./config.js";
 
 const adapter = createMockAdapter();
 const authService = createAuthService(createAuthApi(adapter));
@@ -433,8 +434,19 @@ async function initialize() {
   await authService.initialize();
   state = await contentService.getSnapshot();
   renderAll();
-  const initialRoute = window.location.hash.replace(/^#\/?/, "") || "home";
+  const verificationResult = new URLSearchParams(window.location.search).get("email_verified");
+  const initialRoute = verificationResult ? "account" : (window.location.hash.replace(/^#\/?/, "") || "home");
   setPage(initialRoute);
+  if (verificationResult) {
+    document.querySelector(".account-tabs").classList.add("hidden");
+    $("loginForm").classList.add("hidden");
+    $("registerForm").classList.add("hidden");
+    $("confirmationPanel").classList.remove("hidden");
+    $("confirmationText").textContent = verificationResult === "1"
+      ? "Адрес электронной почты успешно подтверждён. Аккаунт не создавался, данные пользователя не сохранялись."
+      : "Ссылка недействительна или срок её действия истёк. Запросите новое письмо.";
+    history.replaceState(null, "", window.location.pathname + window.location.hash);
+  }
 }
 
 $("loginForm").addEventListener("submit", async (event) => {
@@ -453,15 +465,31 @@ $("registerForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const name = $("registerName").value.trim();
   const email = $("registerEmail").value.trim();
+  const submitButton = $("registerForm").querySelector('button[type="submit"]');
+  if (!API_BASE_URL) {
+    showToast("Сначала настройте адрес Cloudflare Worker в js/config.js.");
+    return;
+  }
+  submitButton.disabled = true;
+  submitButton.textContent = "Отправляем письмо…";
   try {
-    const result = await authService.register({ name, email });
-    $("confirmationText").textContent = `В рабочей версии письмо с подтверждением будет отправлено на ${result.email}.`;
+    const response = await fetch(`${API_BASE_URL.replace(/\\/$/, "")}/api/register`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name, email })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Не удалось отправить письмо.");
+    $("confirmationText").textContent = `Письмо отправлено на ${email}. Откройте ссылку из письма в течение 15 минут. Аккаунт не создаётся.`;
     document.querySelector(".account-tabs").classList.add("hidden");
     $("loginForm").classList.add("hidden");
     $("registerForm").classList.add("hidden");
     $("confirmationPanel").classList.remove("hidden");
   } catch (error) {
-    showToast(error.message || "Не удалось продолжить регистрацию.");
+    showToast(error.message || "Не удалось отправить письмо.");
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Отправить ссылку подтверждения";
   }
 });
 
